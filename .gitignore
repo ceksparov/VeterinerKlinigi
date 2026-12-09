@@ -1,0 +1,22 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+*.swp
+
+# Veritabanı dosyaları
+*.db
+*.db-shm
+*.db-wal
+
+# Gizli ayarlar
+appsettings.*.local.json
+.env
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
