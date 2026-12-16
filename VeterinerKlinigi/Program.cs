@@ -1,4 +1,6 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinigi.Data;
 
@@ -31,6 +33,16 @@ var app = builder.Build();
 // Veritabanını oluştur, rolleri (Admin, Veteriner, Uye) ve admin hesabını ekle.
 await SeedData.InitializeAsync(app.Services);
 
+// Kültürü tr-TR'ye sabitliyoruz: ücret ve kilo gibi alanlarda "120,50" her makinede
+// aynı okunsun (virgül ondalık). Sabitlenmezse kültür işletim sisteminden gelir.
+var trTR = new CultureInfo("tr-TR");
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(trTR),
+    SupportedCultures = [trTR],
+    SupportedUICultures = [trTR]
+});
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -52,7 +64,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Home}/{action=Index}/{id:int?}")
     .WithStaticAssets();
 
 app.MapRazorPages()

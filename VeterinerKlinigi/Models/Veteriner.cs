@@ -6,26 +6,29 @@ public class Veteriner
 {
     public int Id { get; set; }
 
-    [Required(ErrorMessage = "Ad zorunludur.")]
-    [StringLength(50)]
-    public string Ad { get; set; } = string.Empty;
+    [Required(ErrorMessage = "{0} boş bırakılamaz.")]
+    [StringLength(50, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
+    [Display(Name = "Ad")]
+    public string Ad { get; set; } = "";
 
-    [Required(ErrorMessage = "Soyad zorunludur.")]
-    [StringLength(50)]
-    public string Soyad { get; set; } = string.Empty;
+    [Required(ErrorMessage = "{0} boş bırakılamaz.")]
+    [StringLength(50, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
+    [Display(Name = "Soyad")]
+    public string Soyad { get; set; } = "";
 
     // Küçük hayvan, egzotik hayvan, cerrahi, dermatoloji vb.
-    [Required(ErrorMessage = "Uzmanlık alanı zorunludur.")]
-    [StringLength(100)]
+    [Required(ErrorMessage = "{0} boş bırakılamaz.")]
+    [StringLength(100, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     [Display(Name = "Uzmanlık Alanı")]
-    public string UzmanlikAlani { get; set; } = string.Empty;
+    public string UzmanlikAlani { get; set; } = "";
 
-    [Phone]
-    [StringLength(20)]
+    [Phone(ErrorMessage = "Geçerli bir telefon numarası girin.")]
+    [StringLength(20, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
+    [Display(Name = "Telefon")]
     public string? Telefon { get; set; }
 
-    [EmailAddress]
-    [StringLength(100)]
+    [EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi girin.")]
+    [StringLength(100, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     [Display(Name = "E-posta")]
     public string? Email { get; set; }
 }

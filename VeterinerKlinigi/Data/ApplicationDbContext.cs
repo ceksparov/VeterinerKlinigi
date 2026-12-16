@@ -4,10 +4,15 @@ using VeterinerKlinigi.Models;
 
 namespace VeterinerKlinigi.Data;
 
-public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext(options)
+// Uygulamanın veritabanına açılan kapısı. IdentityDbContext'ten türediği için
+// kullanıcı ve rol tabloları da buradan gelir. Her DbSet bir tabloya karşılık gelir.
+public class ApplicationDbContext : IdentityDbContext
 {
-    public DbSet<Hizmet> Hizmetler => Set<Hizmet>();
-    public DbSet<Veteriner> Veterinerler => Set<Veteriner>();
-    public DbSet<EvcilHayvan> EvcilHayvanlar => Set<EvcilHayvan>();
-    public DbSet<AsiKaydi> AsiKayitlari => Set<AsiKaydi>();
+    // Provider (SQLite) ve bağlantı dizesi Program.cs'teki AddDbContext'ten, DI ile gelir.
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
+
+    public DbSet<Hizmet> Hizmetler { get; set; }
+    public DbSet<Veteriner> Veterinerler { get; set; }
+    public DbSet<EvcilHayvan> EvcilHayvanlar { get; set; }
+    public DbSet<AsiKaydi> AsiKayitlari { get; set; }
 }

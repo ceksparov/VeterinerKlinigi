@@ -7,17 +7,18 @@ public class EvcilHayvan
 {
     public int Id { get; set; }
 
-    [Required(ErrorMessage = "Ad zorunludur.")]
-    [StringLength(50)]
-    public string Ad { get; set; } = string.Empty;
+    [Required(ErrorMessage = "{0} boş bırakılamaz.")]
+    [StringLength(50, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
+    [Display(Name = "Ad")]
+    public string Ad { get; set; } = "";
 
     // Kedi, köpek, kuş vb.
-    [Required(ErrorMessage = "Tür zorunludur.")]
-    [StringLength(50)]
+    [Required(ErrorMessage = "{0} boş bırakılamaz.")]
+    [StringLength(50, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     [Display(Name = "Tür")]
-    public string Tur { get; set; } = string.Empty;
+    public string Tur { get; set; } = "";
 
-    [StringLength(50)]
+    [StringLength(50, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     [Display(Name = "Irk")]
     public string? Irk { get; set; }
 
@@ -25,12 +26,16 @@ public class EvcilHayvan
     [Display(Name = "Doğum Tarihi")]
     public DateTime DogumTarihi { get; set; }
 
-    [Range(0.01, 500, ErrorMessage = "Kilo 0,01 ile 500 kg arasında olmalıdır.")]
+    [Range(0.01, 500, ErrorMessage = "{0} {1} ile {2} arasında olmalıdır.")]
     [Display(Name = "Kilo (kg)")]
     public decimal Kilo { get; set; }
 
-    // Hayvanın sahibi olan üye (Identity kullanıcısı)
+    // Foreign key: hayvanın sahibi olan üye (Identity kullanıcısı).
+    // Adı convention'a uyuyor: navigation'ın adı (Sahip) + "Id".
     [Required]
-    public string SahipId { get; set; } = string.Empty;
+    public string SahipId { get; set; } = "";
     public IdentityUser? Sahip { get; set; }
+
+    // Bire-çok ilişkinin "çok" tarafı: bir hayvanın birden çok aşı kaydı olur.
+    public List<AsiKaydi> AsiKayitlari { get; set; } = [];
 }

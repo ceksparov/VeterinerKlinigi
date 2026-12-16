@@ -6,10 +6,10 @@ public class AsiKaydi
 {
     public int Id { get; set; }
 
-    [Required(ErrorMessage = "Aşı adı zorunludur.")]
-    [StringLength(100)]
+    [Required(ErrorMessage = "{0} boş bırakılamaz.")]
+    [StringLength(100, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     [Display(Name = "Aşı Adı")]
-    public string AsiAdi { get; set; } = string.Empty;
+    public string AsiAdi { get; set; } = "";
 
     [DataType(DataType.Date)]
     [Display(Name = "Yapıldığı Tarih")]
@@ -20,6 +20,7 @@ public class AsiKaydi
     [Display(Name = "Sonraki Doz Tarihi")]
     public DateTime? SonrakiDozTarihi { get; set; }
 
+    // Foreign key + navigation: kaydın ait olduğu hayvan.
     public int EvcilHayvanId { get; set; }
     public EvcilHayvan? EvcilHayvan { get; set; }
 }
