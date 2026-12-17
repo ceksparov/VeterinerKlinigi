@@ -1,9 +1,58 @@
-﻿@{
+@model List<Hizmet>
+@{
     ViewData["Title"] = "Ana Sayfa";
+    var klinik = ViewData["Klinik"] as KlinikBilgisi;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Veteriner Kliniği</h1>
-    <p class="lead">Randevu ve Hasta Takip Sistemi</p>
-    <p>Evcil hayvanınız için kolayca randevu alın, aşı takvimini takip edin.</p>
+<div class="sayfa-basligi">
+    <div>
+        <h1>@klinik?.Ad</h1>
+        <p>Randevu ve hasta takip sistemi</p>
+    </div>
+    <a class="btn btn-primary" asp-controller="Randevu" asp-action="Ekle">Randevu Al</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="kutu kutu-tablo">
+            <table class="table">
+                <thead>
+                    <tr><th>Hizmet</th><th>Süre</th><th class="text-end">Ücret</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var h in Model)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-controller="Hizmet" asp-action="Detay" asp-route-id="@h.Id">@h.Ad</a>
+                                <div class="soluk small">@h.Aciklama</div>
+                            </td>
+                            <td>@h.SureDakika dk</td>
+                            <td class="text-end">@h.Ucret.ToString("N2") TL</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="kutu">
+            <dl class="bilgi" style="grid-template-columns: 6rem 1fr">
+                <dt>Saatler</dt>
+                <dd>@klinik?.AcilisSaati.ToString("HH:mm") – @klinik?.KapanisSaati.ToString("HH:mm")</dd>
+                <dt>Adres</dt>
+                <dd>@klinik?.Adres</dd>
+                <dt>Telefon</dt>
+                <dd>@klinik?.Telefon</dd>
+            </dl>
+        </div>
+        @if (User.Identity?.IsAuthenticated != true)
+        {
+            <p class="soluk mt-3">
+                Randevu almak için <a asp-controller="Hesap" asp-action="Giris">giriş yapın</a>
+                ya da <a asp-controller="Hesap" asp-action="Kayit">üye olun</a>.
+            </p>
+        }
+    </div>
 </div>

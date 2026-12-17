@@ -1,0 +1,87 @@
+@model AdminPanelVM
+@{ ViewData["Title"] = "Yönetim"; }
+
+<div class="sayfa-basligi">
+    <div>
+        <h1>Yönetim</h1>
+        <p>@Model.Klinik?.Ad · @Model.Klinik?.AcilisSaati.ToString("HH:mm") – @Model.Klinik?.KapanisSaati.ToString("HH:mm")</p>
+    </div>
+    <div class="islemler">
+        <a class="btn btn-outline-secondary" asp-action="Klinik">Klinik Bilgileri</a>
+        <a class="btn btn-outline-secondary" asp-controller="Hizmet" asp-action="Index">Hizmetler</a>
+        <a class="btn btn-outline-secondary" asp-controller="Veteriner" asp-action="Index">Hekimler</a>
+    </div>
+</div>
+
+<div class="sayilar">
+    <div class="kutu"><div class="deger">@Model.BekleyenRandevuSayisi</div><div class="etiket">Onay bekleyen randevu</div></div>
+    <div class="kutu"><div class="deger">@Model.HizmetSayisi</div><div class="etiket">Hizmet</div></div>
+    <div class="kutu"><div class="deger">@Model.VeterinerSayisi</div><div class="etiket">Hekim</div></div>
+    <div class="kutu"><div class="deger">@Model.UyeSayisi</div><div class="etiket">Üye</div></div>
+    <div class="kutu"><div class="deger">@Model.EvcilHayvanSayisi</div><div class="etiket">Evcil hayvan</div></div>
+</div>
+
+<h2>Onay bekleyen randevular</h2>
+<div class="kutu kutu-tablo">
+    @if (Model.BekleyenRandevular.Count == 0)
+    {
+        <p class="bos-liste">Onay bekleyen randevu yok.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead><tr><th>Tarih</th><th>Hayvan</th><th>Hizmet</th><th>Hekim</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var r in Model.BekleyenRandevular)
+                {
+                    <tr>
+                        <td class="text-nowrap"><a asp-controller="Randevu" asp-action="Detay" asp-route-id="@r.Id">@r.Baslangic.ToString("dd.MM.yyyy HH:mm")</a></td>
+                        <td>@r.EvcilHayvan?.Ad</td>
+                        <td>@r.Hizmet?.Ad</td>
+                        <td>@r.Veteriner?.TamAd</td>
+                        <td class="text-end">
+                            <div class="islemler justify-content-end">
+                                <form asp-controller="Randevu" asp-action="Onayla" asp-route-id="@r.Id" method="post">
+                                    <button type="submit" class="btn btn-primary btn-sm">Onayla</button>
+                                </form>
+                                <form asp-controller="Randevu" asp-action="Reddet" asp-route-id="@r.Id" method="post">
+                                    <button type="submit" class="btn btn-outline-secondary btn-sm">Reddet</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<h2>Hizmetlere göre randevu ve ciro</h2>
+<p class="soluk">Onaylanan ve tamamlanan randevular sayılır. Aynı veri <code>/api/raporlar/hizmetler</code> adresinden JSON olarak da alınabilir.</p>
+<div class="kutu kutu-tablo">
+    @if (Model.HizmetRaporu.Count == 0)
+    {
+        <p class="bos-liste">Henüz onaylanmış randevu yok.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead><tr><th>Hizmet</th><th class="text-end">Randevu</th><th class="text-end">Ciro</th></tr></thead>
+            <tbody>
+                @foreach (var satir in Model.HizmetRaporu)
+                {
+                    <tr>
+                        <td>@satir.Hizmet</td>
+                        <td class="text-end">@satir.RandevuSayisi</td>
+                        <td class="text-end">@satir.Ciro.ToString("N2") TL</td>
+                    </tr>
+                }
+                <tr>
+                    <td><strong>Toplam</strong></td>
+                    <td class="text-end"><strong>@Model.HizmetRaporu.Sum(s => s.RandevuSayisi)</strong></td>
+                    <td class="text-end"><strong>@Model.HizmetRaporu.Sum(s => s.Ciro).ToString("N2") TL</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    }
+</div>

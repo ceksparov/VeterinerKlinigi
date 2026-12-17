@@ -16,7 +16,7 @@ public class Hizmet
     [Display(Name = "Açıklama")]
     public string? Aciklama { get; set; }
 
-    // Randevu çakışma hesabında kullanılacak.
+    // Randevu çakışma hesabında kullanılır: randevunun bitişi = başlangıç + bu süre.
     [Range(5, 480, ErrorMessage = "{0} {1} ile {2} arasında olmalıdır.")]
     [Display(Name = "Süre (dakika)")]
     public int SureDakika { get; set; }
@@ -24,4 +24,8 @@ public class Hizmet
     [Range(0, 100000, ErrorMessage = "{0} {1} ile {2} arasında olmalıdır.")]
     [Display(Name = "Ücret (TL)")]
     public decimal Ucret { get; set; }
+
+    // Çoka-çok ilişki: bir hizmeti birden çok hekim verebilir.
+    // Ara tablonun (VeterinerHizmet) sınıfını yazmıyoruz; EF Core kendisi oluşturur.
+    public List<Veteriner> Veterinerler { get; set; } = [];
 }

@@ -1,0 +1,12 @@
+@model Veteriner
+@{ ViewData["Title"] = "Hekimi Sil"; }
+
+<div class="sayfa-basligi"><h1>Hekimi Sil</h1></div>
+
+<div class="kutu form-kutu">
+    <p><strong>@Model.TamAd</strong> (@Model.UzmanlikAlani) silinecek. Varsa giriş hesabı ve çalışma saatleri de silinir. Emin misiniz?</p>
+    <form asp-action="SilOnay" asp-route-id="@Model.Id" method="post" class="islemler">
+        <button type="submit" class="btn btn-danger">Sil</button>
+        <a class="btn btn-outline-secondary" asp-action="Detay" asp-route-id="@Model.Id">Vazgeç</a>
+    </form>
+</div>

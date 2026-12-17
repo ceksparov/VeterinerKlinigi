@@ -1,0 +1,45 @@
+@model KlinikFormVM
+@{ ViewData["Title"] = "Klinik Bilgileri"; }
+
+<div class="sayfa-basligi"><h1>Klinik Bilgileri</h1></div>
+
+<div class="kutu form-kutu">
+    <form asp-action="Klinik" method="post">
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Ad" class="form-label"></label>
+            <input asp-for="Ad" class="form-control" />
+            <span asp-validation-for="Ad" class="field-validation-error"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Adres" class="form-label"></label>
+            <input asp-for="Adres" class="form-control" />
+            <span asp-validation-for="Adres" class="field-validation-error"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Telefon" class="form-label"></label>
+            <input asp-for="Telefon" class="form-control" />
+            <span asp-validation-for="Telefon" class="field-validation-error"></span>
+        </div>
+        <div class="row">
+            <div class="col-sm-6 mb-3">
+                <label asp-for="AcilisSaati" class="form-label"></label>
+                <input asp-for="AcilisSaati" type="time" asp-format="{0:HH:mm}" class="form-control" />
+                <span asp-validation-for="AcilisSaati" class="field-validation-error"></span>
+            </div>
+            <div class="col-sm-6 mb-3">
+                <label asp-for="KapanisSaati" class="form-label"></label>
+                <input asp-for="KapanisSaati" type="time" asp-format="{0:HH:mm}" class="form-control" />
+                <span asp-validation-for="KapanisSaati" class="field-validation-error"></span>
+            </div>
+        </div>
+        <p class="soluk small">Hekimlerin çalışma aralıkları bu saatlerin içinde tanımlanabilir.</p>
+        <div class="islemler">
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Vazgeç</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

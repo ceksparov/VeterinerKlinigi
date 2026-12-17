@@ -1,0 +1,63 @@
+@model List<Randevu>
+@{
+    var uye = User.IsInRole(SeedData.RolUye);
+    var hekim = User.IsInRole(SeedData.RolVeteriner);
+    var baslik = User.IsInRole(SeedData.RolAdmin) ? "Randevular" : "Randevularım";
+    ViewData["Title"] = baslik;
+    var seciliDurum = ViewData["Durum"] as RandevuDurumu?;
+}
+
+<div class="sayfa-basligi">
+    <h1>@baslik</h1>
+    @if (uye)
+    {
+        <a class="btn btn-primary" asp-action="Ekle">Randevu Al</a>
+    }
+</div>
+
+@* Durum filtresi: ?durum=Bekliyor gibi query string ile çalışır. *@
+<form method="get" class="d-flex gap-2 align-items-center mb-3">
+    <label for="durum" class="soluk">Durum</label>
+    <select id="durum" name="durum" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+        <option value="">Tümü</option>
+        @foreach (var d in Enum.GetValues<RandevuDurumu>())
+        {
+            <option value="@d" selected="@(d == seciliDurum)">@d.Yazi()</option>
+        }
+    </select>
+</form>
+
+<div class="kutu kutu-tablo">
+    @if (Model.Count == 0)
+    {
+        <p class="bos-liste">Randevu bulunamadı.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Tarih</th>
+                    <th>Hayvan</th>
+                    <th>Hizmet</th>
+                    @if (!hekim) { <th>Hekim</th> }
+                    <th class="text-end">Ücret</th>
+                    <th>Durum</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td class="text-nowrap"><a asp-action="Detay" asp-route-id="@r.Id">@r.Baslangic.ToString("dd.MM.yyyy HH:mm")</a></td>
+                        <td>@r.EvcilHayvan?.Ad</td>
+                        <td>@r.Hizmet?.Ad</td>
+                        @if (!hekim) { <td>@r.Veteriner?.TamAd</td> }
+                        <td class="text-end text-nowrap">@r.Ucret.ToString("N2") TL</td>
+                        <td><partial name="_Durum" model="r.Durum" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

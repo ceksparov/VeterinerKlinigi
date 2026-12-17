@@ -1,48 +1,95 @@
-﻿<!DOCTYPE html>
+@{
+    // Menüde bulunulan sayfanın bağlantısını vurgulamak için: controller adı eşleşirse "active".
+    var aktifController = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Aktif(string controller) => aktifController == controller ? "active" : "";
+
+    var girisYapti = User.Identity?.IsAuthenticated == true;
+}
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Veteriner Kliniği</title>
-    <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/VeterinerKlinigi.styles.css" asp-append-version="true" />
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Veteriner Kliniği</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+        <nav class="navbar navbar-expand-md ust-menu">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">Veteriner Kliniği</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                        aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Gizlilik</a>
-                        </li>
+
+                <div class="collapse navbar-collapse" id="menu">
+                    @* Herkesin gördüğü bağlantılar *@
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link @Aktif("Hizmet")" asp-controller="Hizmet" asp-action="Index">Hizmetler</a></li>
+                        <li class="nav-item"><a class="nav-link @Aktif("Veteriner")" asp-controller="Veteriner" asp-action="Index">Hekimler</a></li>
+
+                        @* Role göre değişen bağlantılar. Gizlemek tek başına güvenlik değildir;
+                           asıl kontrol controller'lardaki [Authorize] ve KullaniciyaGore filtresindedir. *@
+                        @if (User.IsInRole(SeedData.RolUye))
+                        {
+                            <li class="nav-item"><a class="nav-link @Aktif("EvcilHayvan")" asp-controller="EvcilHayvan" asp-action="Index">Hayvanlarım</a></li>
+                            <li class="nav-item"><a class="nav-link @Aktif("Randevu")" asp-controller="Randevu" asp-action="Index">Randevularım</a></li>
+                        }
+                        @if (User.IsInRole(SeedData.RolVeteriner))
+                        {
+                            <li class="nav-item"><a class="nav-link @Aktif("Randevu")" asp-controller="Randevu" asp-action="Index">Randevularım</a></li>
+                            <li class="nav-item"><a class="nav-link @Aktif("EvcilHayvan")" asp-controller="EvcilHayvan" asp-action="Index">Hastalarım</a></li>
+                        }
+                        @if (User.IsInRole(SeedData.RolAdmin))
+                        {
+                            <li class="nav-item"><a class="nav-link @Aktif("Randevu")" asp-controller="Randevu" asp-action="Index">Randevular</a></li>
+                            <li class="nav-item"><a class="nav-link @Aktif("EvcilHayvan")" asp-controller="EvcilHayvan" asp-action="Index">Hayvanlar</a></li>
+                            <li class="nav-item"><a class="nav-link @Aktif("Admin")" asp-controller="Admin" asp-action="Index">Yönetim</a></li>
+                        }
                     </ul>
-                    <partial name="_LoginPartial" />
+
+                    <ul class="navbar-nav align-items-md-center">
+                        @if (girisYapti)
+                        {
+                            <li class="nav-item"><span class="nav-link kullanici">@User.Identity!.Name</span></li>
+                            <li class="nav-item"><a class="nav-link @Aktif("Hesap")" asp-controller="Hesap" asp-action="McpAnahtari">MCP Anahtarı</a></li>
+                            <li class="nav-item">
+                                <form asp-controller="Hesap" asp-action="Cikis" method="post">
+                                    <button type="submit" class="nav-link btn btn-link">Çıkış</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Hesap" asp-action="Giris">Giriş Yap</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Hesap" asp-action="Kayit">Üye Ol</a></li>
+                        }
+                    </ul>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Veteriner Kliniği -<a asp-area="" asp-controller="Home" asp-action="Privacy">Gizlilik</a>
-        </div>
+    <main class="container">
+        @* PRG deseninde yönlendirmeden sonra gösterilen tek seferlik mesajlar (TempData). *@
+        @if (TempData["Mesaj"] is string mesaj)
+        {
+            <div class="bildirim bildirim-basarili" role="status">@mesaj</div>
+        }
+        @if (TempData["Hata"] is string hata)
+        {
+            <div class="bildirim bildirim-hata" role="alert">@hata</div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <footer class="alt-bilgi">
+        <div class="container">Veteriner Kliniği Randevu ve Hasta Takip Sistemi · 2026</div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

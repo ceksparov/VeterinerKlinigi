@@ -1,0 +1,16 @@
+@model VeterinerFormVM
+@{ ViewData["Title"] = "Hekim Ekle"; }
+
+<div class="sayfa-basligi"><h1>Hekim Ekle</h1></div>
+
+<div class="kutu form-kutu">
+    <form asp-action="Ekle" method="post">
+        <partial name="_Form" model="Model" />
+        <div class="islemler">
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Vazgeç</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

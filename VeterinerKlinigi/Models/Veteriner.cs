@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Identity;
 
 namespace VeterinerKlinigi.Models;
 
@@ -31,4 +32,19 @@ public class Veteriner
     [StringLength(100, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     [Display(Name = "E-posta")]
     public string? Email { get; set; }
+
+    // Hekimin sisteme giriş yaptığı kullanıcı hesabı (Veteriner rolünde).
+    // Hesabı olmayan hekim de tanımlanabilir, bu yüzden boş bırakılabilir.
+    public string? KullaniciId { get; set; }
+    public IdentityUser? Kullanici { get; set; }
+
+    // Çoka-çok ilişkinin diğer tarafı: hekimin verebildiği hizmetler.
+    public List<Hizmet> Hizmetler { get; set; } = [];
+
+    // Bire-çok: hekimin haftalık çalışma saatleri ve randevuları.
+    public List<Musaitlik> Musaitlikler { get; set; } = [];
+    public List<Randevu> Randevular { get; set; } = [];
+
+    // Sayfalarda "Dr. Ayşe Yılmaz" diye göstermek için. Veritabanında sütunu yoktur.
+    public string TamAd => $"Dr. {Ad} {Soyad}";
 }

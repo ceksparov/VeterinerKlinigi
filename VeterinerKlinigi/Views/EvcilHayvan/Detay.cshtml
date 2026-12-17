@@ -1,0 +1,111 @@
+@model EvcilHayvan
+@{
+    ViewData["Title"] = Model.Ad;
+    var duzenlenebilir = (bool)ViewData["Duzenlenebilir"]!;
+    var bugun = DateTime.Today;
+}
+
+<div class="sayfa-basligi">
+    <div>
+        <h1>@Model.Ad</h1>
+        <p>@Model.Tur@(Model.Irk is null ? "" : " · " + Model.Irk)</p>
+    </div>
+    <div class="islemler">
+        @if (User.IsInRole(SeedData.RolUye))
+        {
+            <a class="btn btn-primary" asp-controller="Randevu" asp-action="Ekle" asp-route-evcilHayvanId="@Model.Id">Randevu Al</a>
+        }
+        @if (duzenlenebilir)
+        {
+            <a class="btn btn-outline-secondary" asp-action="Duzenle" asp-route-id="@Model.Id">Düzenle</a>
+            <a class="btn btn-outline-secondary" asp-action="Sil" asp-route-id="@Model.Id">Sil</a>
+        }
+    </div>
+</div>
+
+<div class="kutu">
+    <dl class="bilgi">
+        <dt>Doğum tarihi</dt><dd>@Model.DogumTarihi.ToString("dd.MM.yyyy")</dd>
+        <dt>Kilo</dt><dd>@Model.Kilo.ToString("0.##") kg</dd>
+        @if (!User.IsInRole(SeedData.RolUye))
+        {
+            <dt>Sahibi</dt><dd>@Model.Sahip?.Email</dd>
+        }
+    </dl>
+</div>
+
+<div class="sayfa-basligi" style="margin-top:2rem">
+    <h2 class="m-0">Aşı kayıtları</h2>
+    <a class="btn btn-outline-secondary btn-sm" asp-controller="AsiKaydi" asp-action="Ekle" asp-route-evcilHayvanId="@Model.Id">Aşı Kaydı Ekle</a>
+</div>
+<div class="kutu kutu-tablo">
+    @if (Model.AsiKayitlari.Count == 0)
+    {
+        <p class="bos-liste">Aşı kaydı yok.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead><tr><th>Aşı</th><th>Yapıldığı tarih</th><th>Sonraki doz</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var a in Model.AsiKayitlari.OrderByDescending(a => a.YapildigiTarih))
+                {
+                    <tr>
+                        <td>@a.AsiAdi</td>
+                        <td>@a.YapildigiTarih.ToString("dd.MM.yyyy")</td>
+                        <td>
+                            @if (a.SonrakiDozTarihi is DateTime sonraki)
+                            {
+                                @sonraki.ToString("dd.MM.yyyy")
+                                @* Önümüzdeki 30 gün içindeyse küçük bir not düş. *@
+                                if (sonraki >= bugun && sonraki <= bugun.AddDays(30))
+                                {
+                                    <span class="durum durum-bekliyor ms-1">yaklaşıyor</span>
+                                }
+                                else if (sonraki < bugun)
+                                {
+                                    <span class="durum durum-reddedildi ms-1">gecikti</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="soluk">—</span>
+                            }
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a asp-controller="AsiKaydi" asp-action="Duzenle" asp-route-id="@a.Id">Düzenle</a> ·
+                            <a asp-controller="AsiKaydi" asp-action="Sil" asp-route-id="@a.Id">Sil</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<h2>Randevular</h2>
+<div class="kutu kutu-tablo">
+    @if (Model.Randevular.Count == 0)
+    {
+        <p class="bos-liste">Randevu yok.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead><tr><th>Tarih</th><th>Hizmet</th><th>Hekim</th><th>Durum</th></tr></thead>
+            <tbody>
+                @foreach (var r in Model.Randevular.OrderByDescending(r => r.Baslangic))
+                {
+                    <tr>
+                        <td><a asp-controller="Randevu" asp-action="Detay" asp-route-id="@r.Id">@r.Baslangic.ToString("dd.MM.yyyy HH:mm")</a></td>
+                        <td>@r.Hizmet?.Ad</td>
+                        <td>@r.Veteriner?.TamAd</td>
+                        <td><partial name="_Durum" model="r.Durum" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<p class="mt-4"><a asp-action="Index">← Listeye dön</a></p>

@@ -1,0 +1,30 @@
+@model RandevuFormVM
+@* Ekle ve Değiştir sayfalarında ortak: hekim, tarih, saat ve boş saatler kutusu. *@
+@{ var veterinerler = (SelectList)ViewData["Veterinerler"]!; }
+
+<div class="row">
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Tarih" class="form-label"></label>
+        @* type="date": DateOnly için tag helper kendisi tarih kutusu üretmiyor, biz belirtiyoruz.
+           min: tarayıcının takviminde geçmiş günler seçilemesin (sunucu ayrıca kontrol eder). *@
+        <input asp-for="Tarih" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+        <span asp-validation-for="Tarih" class="field-validation-error"></span>
+    </div>
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Saat" class="form-label"></label>
+        <input asp-for="Saat" type="time" asp-format="{0:HH:mm}" class="form-control" step="900" />
+        <span asp-validation-for="Saat" class="field-validation-error"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="VeterinerId" class="form-label"></label>
+    <select asp-for="VeterinerId" asp-items="veterinerler" class="form-select">
+        <option value="">— Seçiniz —</option>
+    </select>
+    <span asp-validation-for="VeterinerId" class="field-validation-error"></span>
+</div>
+
+<div class="mb-3">
+    <div class="form-label">Boş saatler</div>
+    <div id="bos-saatler" class="kutu" style="background: var(--renk-zemin)"></div>
+</div>

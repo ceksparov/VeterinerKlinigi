@@ -1,0 +1,67 @@
+@model Randevu
+@{
+    ViewData["Title"] = "Randevu";
+    var admin = User.IsInRole(SeedData.RolAdmin);
+    var hekimVeyaAdmin = admin || User.IsInRole(SeedData.RolVeteriner);
+    var sahibi = Model.EvcilHayvan?.SahipId == User.KullaniciId();
+    var bekliyor = Model.Durum == RandevuDurumu.Bekliyor;
+}
+
+<div class="sayfa-basligi">
+    <div>
+        <h1>Randevu · @Model.Baslangic.ToString("dd.MM.yyyy HH:mm")</h1>
+        <p><partial name="_Durum" model="Model.Durum" /></p>
+    </div>
+
+    <div class="islemler">
+        @* Onay mekanizması: bekleyen randevuyu hekimi veya admin onaylar ya da reddeder. *@
+        @if (hekimVeyaAdmin && bekliyor)
+        {
+            <form asp-action="Onayla" asp-route-id="@Model.Id" method="post">
+                <button type="submit" class="btn btn-primary">Onayla</button>
+            </form>
+            <form asp-action="Reddet" asp-route-id="@Model.Id" method="post">
+                <button type="submit" class="btn btn-outline-secondary">Reddet</button>
+            </form>
+        }
+        @if (hekimVeyaAdmin && Model.Durum is RandevuDurumu.Onaylandi or RandevuDurumu.Tamamlandi)
+        {
+            <a class="btn btn-primary" asp-action="MuayeneNotu" asp-route-id="@Model.Id">
+                @(Model.MuayeneNotu is null ? "Muayene Notu Gir" : "Notu Düzenle")
+            </a>
+        }
+        @if ((sahibi && bekliyor) || admin)
+        {
+            @if (bekliyor)
+            {
+                <a class="btn btn-outline-secondary" asp-action="Duzenle" asp-route-id="@Model.Id">Değiştir</a>
+            }
+            <a class="btn btn-outline-secondary" asp-action="Sil" asp-route-id="@Model.Id">@(admin ? "Sil" : "İptal Et")</a>
+        }
+    </div>
+</div>
+
+<div class="kutu">
+    <dl class="bilgi">
+        <dt>Evcil hayvan</dt>
+        <dd><a asp-controller="EvcilHayvan" asp-action="Detay" asp-route-id="@Model.EvcilHayvanId">@Model.EvcilHayvan?.Ad</a> <span class="soluk">(@Model.EvcilHayvan?.Tur)</span></dd>
+        @if (!sahibi)
+        {
+            <dt>Sahibi</dt><dd>@Model.EvcilHayvan?.Sahip?.Email</dd>
+        }
+        <dt>Hizmet</dt><dd>@Model.Hizmet?.Ad</dd>
+        <dt>Hekim</dt><dd>@Model.Veteriner?.TamAd</dd>
+        <dt>Tarih ve saat</dt><dd>@Model.Baslangic.ToString("dd.MM.yyyy dddd, HH:mm") – @Model.Bitis.ToString("HH:mm")</dd>
+        <dt>Süre</dt><dd>@Model.SureDakika dakika</dd>
+        <dt>Ücret</dt><dd>@Model.Ucret.ToString("N2") TL</dd>
+        <dt>Alındığı tarih</dt><dd>@Model.OlusturulmaTarihi.ToString("dd.MM.yyyy HH:mm")</dd>
+    </dl>
+</div>
+
+@if (Model.MuayeneNotu is not null)
+{
+    <h2>Muayene notu</h2>
+    <div class="kutu" style="white-space: pre-line">@Model.MuayeneNotu</div>
+}
+
+<p class="mt-4"><a asp-action="Index">← Randevular</a></p>

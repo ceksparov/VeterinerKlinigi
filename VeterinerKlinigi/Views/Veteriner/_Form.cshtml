@@ -1,0 +1,60 @@
+@model VeterinerFormVM
+@{
+    var hizmetler = (List<Hizmet>)ViewData["Hizmetler"]!;
+    var yeniKayit = ViewData["Id"] is null; // Id yoksa Ekle sayfasındayız
+}
+
+<div asp-validation-summary="ModelOnly" class="validation-summary-errors mb-3"></div>
+
+<div class="row">
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Ad" class="form-label"></label>
+        <input asp-for="Ad" class="form-control" />
+        <span asp-validation-for="Ad" class="field-validation-error"></span>
+    </div>
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Soyad" class="form-label"></label>
+        <input asp-for="Soyad" class="form-control" />
+        <span asp-validation-for="Soyad" class="field-validation-error"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="UzmanlikAlani" class="form-label"></label>
+    <input asp-for="UzmanlikAlani" class="form-control" placeholder="örn. Küçük Hayvan Hekimliği, Cerrahi, Dermatoloji" />
+    <span asp-validation-for="UzmanlikAlani" class="field-validation-error"></span>
+</div>
+<div class="row">
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Telefon" class="form-label"></label>
+        <input asp-for="Telefon" class="form-control" />
+        <span asp-validation-for="Telefon" class="field-validation-error"></span>
+    </div>
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="field-validation-error"></span>
+    </div>
+</div>
+
+@if (yeniKayit)
+{
+    <div class="mb-3">
+        <label asp-for="Sifre" class="form-label"></label>
+        <input asp-for="Sifre" class="form-control" autocomplete="new-password" />
+        <div class="form-text">Doldurulursa hekime bu e-posta ve şifreyle giriş hesabı açılır. Hekim kendi randevularını onaylar ve muayene notu girer.</div>
+        <span asp-validation-for="Sifre" class="field-validation-error"></span>
+    </div>
+}
+
+<fieldset class="mb-3">
+    <legend class="form-label fs-6">Verebildiği Hizmetler</legend>
+    @* Her kutunun name'i "HizmetIdleri": işaretli olanların value'ları List<int> HizmetIdleri'ne bağlanır. *@
+    @foreach (var h in hizmetler)
+    {
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="HizmetIdleri" value="@h.Id" id="hizmet-@h.Id"
+                   checked="@Model.HizmetIdleri.Contains(h.Id)" />
+            <label class="form-check-label" for="hizmet-@h.Id">@h.Ad</label>
+        </div>
+    }
+</fieldset>

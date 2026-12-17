@@ -1,31 +1,194 @@
-html {
-  font-size: 14px;
+/*
+  Sitenin görünümü. Bootstrap 5'in üstüne az sayıda kural ekliyoruz:
+  sade bir renk paleti, okunaklı tablolar ve formlar. Gölge, gradyan ve animasyon yok.
+*/
+
+/* --- Renkler: tek bir yerde tanımlanır, aşağıda değişken olarak kullanılır --- */
+:root {
+  --renk-zemin: #f5f4f0;     /* sayfa arka planı: kırık beyaz */
+  --renk-yuzey: #ffffff;     /* kart ve tablo zemini */
+  --renk-metin: #22292b;
+  --renk-soluk: #6b7275;     /* ikincil yazılar */
+  --renk-cizgi: #e2e0da;
+  --renk-ana: #2f5d50;       /* koyu yeşil: butonlar ve bağlantılar */
+  --renk-ana-koyu: #244a3f;
+
+  /* Bootstrap'in kendi değişkenlerini bizim renklerimize bağlıyoruz */
+  --bs-body-bg: var(--renk-zemin);
+  --bs-body-color: var(--renk-metin);
+  --bs-border-color: var(--renk-cizgi);
+  --bs-link-color: var(--renk-ana);
+  --bs-link-color-rgb: 47, 93, 80;
+  --bs-link-hover-color: var(--renk-ana-koyu);
+  --bs-link-hover-color-rgb: 36, 74, 63;
+  --bs-primary: var(--renk-ana);
+  --bs-primary-rgb: 47, 93, 80;
+  --bs-body-font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+html { font-size: 15px; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+
+/* --- Üst menü --- */
+.ust-menu {
+  background: var(--renk-yuzey);
+  border-bottom: 1px solid var(--renk-cizgi);
+}
+.ust-menu .navbar-brand {
+  font-weight: 600;
+  color: var(--renk-ana);
+}
+.ust-menu .nav-link { color: var(--renk-metin); }
+.ust-menu .nav-link:hover { color: var(--renk-ana); }
+.ust-menu .nav-link.active {
+  color: var(--renk-ana);
+  font-weight: 600;
+}
+.ust-menu .kullanici { color: var(--renk-soluk); font-size: .9rem; }
+
+/* --- Sayfa başlığı: başlık solda, işlem butonu sağda --- */
+.sayfa-basligi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .75rem;
+  margin: 1.75rem 0 1.25rem;
+}
+.sayfa-basligi h1 { font-size: 1.6rem; font-weight: 600; margin: 0; }
+.sayfa-basligi p { margin: .25rem 0 0; color: var(--renk-soluk); }
+
+h2 { font-size: 1.15rem; font-weight: 600; margin: 2rem 0 .75rem; }
+
+/* --- Beyaz kutu: tablo, form ve bilgi alanlarının zemini --- */
+.kutu {
+  background: var(--renk-yuzey);
+  border: 1px solid var(--renk-cizgi);
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+.kutu-tablo { padding: 0; overflow-x: auto; }
+
+/* --- Tablolar --- */
+.table { margin: 0; --bs-table-bg: transparent; }
+.table th {
+  font-weight: 600;
+  color: var(--renk-soluk);
+  font-size: .85rem;
+  border-bottom-width: 1px;
+  white-space: nowrap;
+}
+.table th, .table td { padding: .65rem 1rem; vertical-align: middle; }
+.table a { text-decoration: none; }
+.table a:hover { text-decoration: underline; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.bos-liste { color: var(--renk-soluk); padding: 1.25rem; margin: 0; }
+
+/* --- Bilgi listesi (detay sayfaları): etiket solda, değer sağda --- */
+.bilgi { display: grid; grid-template-columns: 11rem 1fr; gap: .5rem 1rem; margin: 0; }
+.bilgi dt { font-weight: 400; color: var(--renk-soluk); }
+.bilgi dd { margin: 0; }
+
+/* --- Butonlar --- */
+.btn { border-radius: 4px; }
+.btn-primary {
+  --bs-btn-bg: var(--renk-ana);
+  --bs-btn-border-color: var(--renk-ana);
+  --bs-btn-hover-bg: var(--renk-ana-koyu);
+  --bs-btn-hover-border-color: var(--renk-ana-koyu);
+  --bs-btn-active-bg: var(--renk-ana-koyu);
+  --bs-btn-active-border-color: var(--renk-ana-koyu);
+  --bs-btn-disabled-bg: var(--renk-ana);
+  --bs-btn-disabled-border-color: var(--renk-ana);
+}
+.btn-outline-secondary {
+  --bs-btn-color: var(--renk-metin);
+  --bs-btn-border-color: var(--renk-cizgi);
+  --bs-btn-hover-bg: var(--renk-zemin);
+  --bs-btn-hover-color: var(--renk-metin);
+  --bs-btn-hover-border-color: #cfccc4;
+}
+.islemler { display: flex; flex-wrap: wrap; gap: .5rem; }
+.islemler form { display: inline; }
+
+/* --- Formlar --- */
+.form-kutu { max-width: 38rem; }
+.form-label { font-weight: 500; margin-bottom: .3rem; }
+.form-control, .form-select { border-radius: 4px; border-color: #d6d3cb; background-color: #fff; }
+.form-control:focus, .form-select:focus, .form-check-input:focus, .btn:focus-visible {
+  border-color: var(--renk-ana);
+  box-shadow: 0 0 0 .2rem rgba(47, 93, 80, .15);
+}
+.form-check-input:checked { background-color: var(--renk-ana); border-color: var(--renk-ana); }
+.field-validation-error, .validation-summary-errors { color: #a23b2a; font-size: .9rem; }
+.validation-summary-errors ul { margin: 0; padding-left: 1.1rem; }
+.input-validation-error { border-color: #a23b2a; }
+
+/* --- Bildirimler (TempData["Mesaj"] ve TempData["Hata"]) --- */
+.bildirim {
+  border: 1px solid;
+  border-left-width: 4px;
+  border-radius: 4px;
+  padding: .7rem 1rem;
+  margin-top: 1.25rem;
+  background: var(--renk-yuzey);
+}
+.bildirim-basarili { border-color: #c9dcd2; border-left-color: var(--renk-ana); }
+.bildirim-hata { border-color: #ead1cb; border-left-color: #a23b2a; }
+
+/* --- Randevu durumu etiketi --- */
+.durum {
+  display: inline-block;
+  padding: .1rem .55rem;
+  border-radius: 3px;
+  font-size: .85rem;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.durum-bekliyor   { color: #8a5a00; border-color: #e6d3a8; background: #fbf5e6; }
+.durum-onaylandi  { color: #2f5d50; border-color: #bcd5c9; background: #eef5f1; }
+.durum-reddedildi { color: #9a3b2c; border-color: #e6c3bb; background: #fbefec; }
+.durum-tamamlandi { color: #4a5357; border-color: #d6d8d9; background: #f1f2f2; }
+
+/* --- Randevu formundaki boş saat butonları --- */
+.saat-listesi { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .4rem; }
+.saat-listesi button { font-variant-numeric: tabular-nums; }
+.saat-listesi .btn.secili {
+  --bs-btn-bg: var(--renk-ana);
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: var(--renk-ana);
+  --bs-btn-hover-bg: var(--renk-ana);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--renk-ana);
+  --bs-btn-active-color: #fff;
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+/* --- Admin panelindeki sayılar --- */
+.sayilar { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; }
+.sayilar .kutu { padding: .9rem 1rem; }
+.sayilar .deger { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sayilar .etiket { color: var(--renk-soluk); font-size: .9rem; }
+
+.soluk { color: var(--renk-soluk); }
+.kod {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: .85rem;
+  background: var(--renk-zemin);
+  border: 1px solid var(--renk-cizgi);
+  border-radius: 4px;
+  padding: .75rem;
+  white-space: pre-wrap;
+  word-break: break-all;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+/* --- Alt bilgi --- */
+.alt-bilgi {
+  margin-top: 3rem;
+  border-top: 1px solid var(--renk-cizgi);
+  padding: 1.25rem 0;
+  color: var(--renk-soluk);
+  font-size: .9rem;
 }
 
-body {
-  margin-bottom: 60px;
-}
-
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
-}
-
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
-}
+code { color: var(--renk-metin); }

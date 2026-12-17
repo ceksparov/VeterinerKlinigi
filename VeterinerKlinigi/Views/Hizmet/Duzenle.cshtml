@@ -1,0 +1,17 @@
+@model HizmetFormVM
+@{ ViewData["Title"] = "Hizmeti Düzenle"; }
+
+<div class="sayfa-basligi"><h1>Hizmeti Düzenle</h1></div>
+
+<div class="kutu form-kutu">
+    <form asp-action="Duzenle" asp-route-id="@ViewData["Id"]" method="post">
+        <partial name="_Form" model="Model" />
+        <p class="soluk small">Ücret değişikliği yalnızca yeni randevuları etkiler.</p>
+        <div class="islemler">
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Vazgeç</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

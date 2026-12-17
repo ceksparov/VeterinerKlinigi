@@ -1,0 +1,3 @@
+@model RandevuDurumu
+@* Randevu durumunu renkli küçük bir etiket olarak gösterir. Kullanımı: <partial name="_Durum" model="r.Durum" /> *@
+<span class="durum durum-@Model.ToString().ToLower()">@Model.Yazi()</span>

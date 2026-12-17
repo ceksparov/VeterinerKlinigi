@@ -1,0 +1,12 @@
+@model Hizmet
+@{ ViewData["Title"] = "Hizmeti Sil"; }
+
+<div class="sayfa-basligi"><h1>Hizmeti Sil</h1></div>
+
+<div class="kutu form-kutu">
+    <p><strong>@Model.Ad</strong> (@Model.SureDakika dk, @Model.Ucret.ToString("N2") TL) silinecek. Emin misiniz?</p>
+    <form asp-action="SilOnay" asp-route-id="@Model.Id" method="post" class="islemler">
+        <button type="submit" class="btn btn-danger">Sil</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Vazgeç</a>
+    </form>
+</div>

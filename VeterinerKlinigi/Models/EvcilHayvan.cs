@@ -36,6 +36,7 @@ public class EvcilHayvan
     public string SahipId { get; set; } = "";
     public IdentityUser? Sahip { get; set; }
 
-    // Bire-çok ilişkinin "çok" tarafı: bir hayvanın birden çok aşı kaydı olur.
+    // Bire-çok ilişkinin "çok" tarafı: bir hayvanın birden çok aşı kaydı ve randevusu olur.
     public List<AsiKaydi> AsiKayitlari { get; set; } = [];
+    public List<Randevu> Randevular { get; set; } = [];
 }

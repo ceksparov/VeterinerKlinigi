@@ -1,0 +1,40 @@
+@model Hizmet
+@{ ViewData["Title"] = Model.Ad; }
+
+<div class="sayfa-basligi">
+    <div>
+        <h1>@Model.Ad</h1>
+        <p>@Model.Aciklama</p>
+    </div>
+    <div class="islemler">
+        <a class="btn btn-primary" asp-controller="Randevu" asp-action="Ekle">Randevu Al</a>
+        @if (User.IsInRole(SeedData.RolAdmin))
+        {
+            <a class="btn btn-outline-secondary" asp-action="Duzenle" asp-route-id="@Model.Id">Düzenle</a>
+        }
+    </div>
+</div>
+
+<div class="kutu">
+    <dl class="bilgi">
+        <dt>Süre</dt><dd>@Model.SureDakika dakika</dd>
+        <dt>Ücret</dt><dd>@Model.Ucret.ToString("N2") TL</dd>
+    </dl>
+</div>
+
+<h2>Bu hizmeti veren hekimler</h2>
+@if (Model.Veterinerler.Count == 0)
+{
+    <p class="soluk">Bu hizmeti veren hekim tanımlanmamış.</p>
+}
+else
+{
+    <ul>
+        @foreach (var v in Model.Veterinerler.OrderBy(v => v.Ad))
+        {
+            <li><a asp-controller="Veteriner" asp-action="Detay" asp-route-id="@v.Id">@v.TamAd</a> <span class="soluk">– @v.UzmanlikAlani</span></li>
+        }
+    </ul>
+}
+
+<p class="mt-4"><a asp-action="Index">← Hizmetler</a></p>

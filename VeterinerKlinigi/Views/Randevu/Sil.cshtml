@@ -1,0 +1,18 @@
+@model Randevu
+@{
+    var admin = User.IsInRole(SeedData.RolAdmin);
+    ViewData["Title"] = admin ? "Randevuyu Sil" : "Randevuyu İptal Et";
+}
+
+<div class="sayfa-basligi"><h1>@ViewData["Title"]</h1></div>
+
+<div class="kutu form-kutu">
+    <p>
+        <strong>@Model.EvcilHayvan?.Ad</strong> için @Model.Baslangic.ToString("dd.MM.yyyy HH:mm") tarihli
+        <strong>@Model.Hizmet?.Ad</strong> randevusu (@Model.Veteriner?.TamAd) @(admin ? "silinecek" : "iptal edilecek"). Emin misiniz?
+    </p>
+    <form asp-action="SilOnay" asp-route-id="@Model.Id" method="post" class="islemler">
+        <button type="submit" class="btn btn-danger">@(admin ? "Sil" : "İptal Et")</button>
+        <a class="btn btn-outline-secondary" asp-action="Detay" asp-route-id="@Model.Id">Vazgeç</a>
+    </form>
+</div>

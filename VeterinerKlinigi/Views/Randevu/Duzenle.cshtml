@@ -1,0 +1,35 @@
+@model RandevuFormVM
+@{
+    ViewData["Title"] = "Randevuyu Değiştir";
+    var randevu = (Randevu)ViewData["Randevu"]!;
+}
+
+<div class="sayfa-basligi">
+    <div>
+        <h1>Randevuyu Değiştir</h1>
+        <p>@randevu.EvcilHayvan?.Ad · @randevu.Hizmet?.Ad (@randevu.SureDakika dk)</p>
+    </div>
+</div>
+
+<div class="kutu form-kutu">
+    <form asp-action="Duzenle" asp-route-id="@randevu.Id" method="post">
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors mb-3"></div>
+
+        @* Hayvan ve hizmet değiştirilemez. Gizli alanlar sadece doğrulama ve boş saat listesi içindir;
+           sunucu bu değerleri değil, veritabanındaki randevunun kendi değerlerini kullanır. *@
+        <input type="hidden" asp-for="EvcilHayvanId" />
+        <input type="hidden" asp-for="HizmetId" />
+
+        <partial name="_Zaman" model="Model" />
+
+        <div class="islemler">
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a class="btn btn-outline-secondary" asp-action="Detay" asp-route-id="@randevu.Id">Vazgeç</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/randevu.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "MCP Anahtarı";
+    var anahtarVar = (bool)ViewData["AnahtarVar"]!;
+    var yeniAnahtar = TempData["YeniAnahtar"] as string;   // yalnızca oluşturulduğu anda dolu
+    var mcpAdresi = $"{Context.Request.Scheme}://{Context.Request.Host}/mcp";
+}
+
+<div class="sayfa-basligi">
+    <div>
+        <h1>MCP Anahtarı</h1>
+        <p>Claude Desktop gibi bir yapay zekâ asistanının sizin adınıza bu uygulamaya bağlanması için.</p>
+    </div>
+</div>
+
+<div class="kutu form-kutu">
+    @if (yeniAnahtar is not null)
+    {
+        <p><strong>Yeni anahtarınız</strong> (bu sayfadan ayrıldıktan sonra tekrar gösterilmez):</p>
+        <div class="kod mb-3">@yeniAnahtar</div>
+    }
+    else if (anahtarVar)
+    {
+        <p>Bir anahtarınız var. Kaybettiyseniz yenisini oluşturun; eskisi geçersiz olur.</p>
+    }
+    else
+    {
+        <p>Henüz bir anahtarınız yok.</p>
+    }
+
+    <form asp-action="McpAnahtariOlustur" method="post">
+        <button type="submit" class="btn btn-primary">@(anahtarVar ? "Yeni anahtar oluştur" : "Anahtar oluştur")</button>
+    </form>
+
+    <h2>Bağlantı bilgileri</h2>
+    <dl class="bilgi">
+        <dt>Adres</dt>
+        <dd><code>@mcpAdresi</code></dd>
+        <dt>Başlık</dt>
+        <dd><code>Authorization: Bearer @(yeniAnahtar ?? "<anahtarınız>")</code></dd>
+    </dl>
+    <p class="soluk mt-3 mb-0">
+        Araçlar: <code>hizmetleri_listele</code>, <code>uygun_saatler</code>, <code>asi_takvimi</code>,
+        <code>randevu_olustur</code>, <code>randevularim</code>. Asistan yalnızca sizin verilerinizi görebilir.
+    </p>
+</div>

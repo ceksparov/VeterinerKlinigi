@@ -1,0 +1,81 @@
+@model Veteriner
+@{
+    ViewData["Title"] = Model.TamAd;
+    var admin = User.IsInRole(SeedData.RolAdmin);
+
+    // Çalışma araliklarını haftanın gününe göre sırala: Pazartesi önce, Pazar en son.
+    // (DayOfWeek'te Pazar = 0 olduğu için 7 gibi davranıyoruz.)
+    var araliklar = Model.Musaitlikler
+        .OrderBy(m => m.Gun == DayOfWeek.Sunday ? 7 : (int)m.Gun)
+        .ThenBy(m => m.BaslangicSaati)
+        .ToList();
+}
+
+<div class="sayfa-basligi">
+    <div>
+        <h1>@Model.TamAd</h1>
+        <p>@Model.UzmanlikAlani</p>
+    </div>
+    @if (admin)
+    {
+        <div class="islemler">
+            <a class="btn btn-outline-secondary" asp-action="Duzenle" asp-route-id="@Model.Id">Düzenle</a>
+            <a class="btn btn-outline-secondary" asp-action="Sil" asp-route-id="@Model.Id">Sil</a>
+        </div>
+    }
+</div>
+
+<div class="kutu">
+    <dl class="bilgi">
+        <dt>Telefon</dt><dd>@(Model.Telefon ?? "—")</dd>
+        <dt>E-posta</dt><dd>@(Model.Email ?? "—")</dd>
+        <dt>Verdiği hizmetler</dt>
+        <dd>@(Model.Hizmetler.Count == 0 ? "—" : string.Join(", ", Model.Hizmetler.OrderBy(h => h.Ad).Select(h => h.Ad)))</dd>
+        @if (admin)
+        {
+            <dt>Giriş hesabı</dt>
+            <dd>@(Model.KullaniciId is null ? "Yok" : "Var (Veteriner rolü)")</dd>
+        }
+    </dl>
+</div>
+
+<div class="sayfa-basligi" style="margin-top:2rem">
+    <h2 class="m-0">Çalışma saatleri</h2>
+    @if (admin)
+    {
+        <a class="btn btn-outline-secondary btn-sm" asp-controller="Musaitlik" asp-action="Ekle" asp-route-veterinerId="@Model.Id">Aralık Ekle</a>
+    }
+</div>
+<div class="kutu kutu-tablo">
+    @if (araliklar.Count == 0)
+    {
+        <p class="bos-liste">Çalışma saati tanımlanmamış. Bu hekime randevu alınamaz.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead><tr><th>Gün</th><th>Saat</th>@if (admin) { <th></th> }</tr></thead>
+            <tbody>
+                @foreach (var m in araliklar)
+                {
+                    <tr>
+                        <td>@Musaitlik.GunAdi(m.Gun)</td>
+                        <td>@m.BaslangicSaati.ToString("HH:mm") – @m.BitisSaati.ToString("HH:mm")</td>
+                        @if (admin)
+                        {
+                            <td class="text-end">
+                                @* Silme POST ile yapılır; onclick'teki confirm tarayıcının onay penceresini açar. *@
+                                <form asp-controller="Musaitlik" asp-action="Sil" asp-route-id="@m.Id" method="post"
+                                      onsubmit="return confirm('Bu çalışma aralığı silinsin mi?')">
+                                    <button type="submit" class="btn btn-link p-0">Sil</button>
+                                </form>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<p class="mt-4"><a asp-action="Index">← Hekimler</a></p>

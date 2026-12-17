@@ -1,0 +1,15 @@
+@model AsiKaydi
+@{ ViewData["Title"] = "Aşı Kaydını Sil"; }
+
+<div class="sayfa-basligi"><h1>Aşı Kaydını Sil</h1></div>
+
+<div class="kutu form-kutu">
+    <p>
+        <strong>@Model.EvcilHayvan?.Ad</strong> için
+        <strong>@Model.AsiAdi</strong> (@Model.YapildigiTarih.ToString("dd.MM.yyyy")) kaydı silinecek. Emin misiniz?
+    </p>
+    <form asp-action="SilOnay" asp-route-id="@Model.Id" method="post" class="islemler">
+        <button type="submit" class="btn btn-danger">Sil</button>
+        <a class="btn btn-outline-secondary" asp-controller="EvcilHayvan" asp-action="Detay" asp-route-id="@Model.EvcilHayvanId">Vazgeç</a>
+    </form>
+</div>

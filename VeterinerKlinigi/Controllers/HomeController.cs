@@ -1,19 +1,26 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using VeterinerKlinigi.Data;
 using VeterinerKlinigi.Models;
 
 namespace VeterinerKlinigi.Controllers;
 
 public class HomeController : Controller
 {
-    public IActionResult Index()
+    private readonly ApplicationDbContext _db;
+
+    public HomeController(ApplicationDbContext db)
     {
-        return View();
+        _db = db;
     }
 
-    public IActionResult Privacy()
+    // Ana sayfa: klinik bilgisi ve hizmet listesi.
+    public async Task<IActionResult> Index()
     {
-        return View();
+        ViewData["Klinik"] = await _db.KlinikBilgileri.FirstOrDefaultAsync();
+        var hizmetler = await _db.Hizmetler.OrderBy(h => h.Ad).ToListAsync();
+        return View(hizmetler);
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

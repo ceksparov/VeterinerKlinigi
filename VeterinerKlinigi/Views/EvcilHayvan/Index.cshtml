@@ -1,0 +1,57 @@
+@model List<EvcilHayvan>
+@{
+    var uye = User.IsInRole(SeedData.RolUye);
+    var baslik = uye ? "Hayvanlarım" : User.IsInRole(SeedData.RolVeteriner) ? "Hastalarım" : "Hayvanlar";
+    ViewData["Title"] = baslik;
+}
+
+<div class="sayfa-basligi">
+    <h1>@baslik</h1>
+    @if (uye)
+    {
+        <a class="btn btn-primary" asp-action="Ekle">Hayvan Ekle</a>
+    }
+</div>
+
+<div class="kutu kutu-tablo">
+    @if (Model.Count == 0)
+    {
+        <p class="bos-liste">@(uye ? "Henüz evcil hayvan eklemediniz." : "Kayıtlı hayvan yok.")</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Ad</th>
+                    <th>Tür / Irk</th>
+                    <th>Yaş</th>
+                    <th class="text-end">Kilo</th>
+                    @if (!uye) { <th>Sahibi</th> }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var h in Model)
+                {
+                    <tr>
+                        <td><a asp-action="Detay" asp-route-id="@h.Id">@h.Ad</a></td>
+                        <td>@h.Tur@(h.Irk is null ? "" : " / " + h.Irk)</td>
+                        <td>@Yas(h.DogumTarihi)</td>
+                        <td class="text-end">@h.Kilo.ToString("0.##") kg</td>
+                        @if (!uye) { <td>@h.Sahip?.Email</td> }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@functions {
+    // Doğum tarihinden yaş: 1 yaşından küçükse ay olarak yazar.
+    static string Yas(DateTime dogum)
+    {
+        var ay = (DateTime.Today.Year - dogum.Year) * 12 + DateTime.Today.Month - dogum.Month;
+        if (DateTime.Today.Day < dogum.Day) ay--;
+        return ay < 12 ? $"{Math.Max(ay, 0)} ay" : $"{ay / 12} yaş";
+    }
+}
