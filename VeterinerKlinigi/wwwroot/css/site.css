@@ -192,3 +192,39 @@ h2 { font-size: 1.15rem; font-weight: 600; margin: 2rem 0 .75rem; }
 }
 
 code { color: var(--renk-metin); }
+
+/* --- Fotoğraflar (wwwroot/img/kedi.jpg — Unsplash, ücretsiz lisans) --- */
+
+/* Ana sayfa kapağı: fotoğraf arka plan, yazı sağdaki koyu alanda.
+   background-size: cover → fotoğraf kutuyu doldurur, taşan kısmı kırpılır.
+   background-position: kedinin yüzü ve sağ üstteki koyu alan görünsün diye üst kısım seçildi. */
+.kapak {
+  background: #1c1a17 url("../img/kedi.jpg") center 20% / cover no-repeat;
+  border-radius: 6px;
+  min-height: 20rem;
+  margin: 1.75rem 0 1.5rem;
+  display: flex;
+  justify-content: flex-end;   /* yazıyı sağa yasla */
+  align-items: center;
+  padding: 2rem 2.5rem;
+}
+.kapak-yazi { max-width: 24rem; color: #fff; }
+.kapak-yazi h1 { font-size: 1.9rem; font-weight: 600; margin: 0 0 .35rem; }
+.kapak-yazi p { margin: 0 0 1.25rem; color: rgba(255, 255, 255, .8); }
+
+/* Dar ekranda kedi tüm genişliği kaplar; yazının okunması için fotoğrafı biraz karartıyoruz. */
+@media (max-width: 767px) {
+  .kapak {
+    background-image: linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .45)), url("../img/kedi.jpg");
+    justify-content: flex-start;
+    padding: 1.5rem;
+  }
+}
+
+/* Giriş ve üye ol sayfalarında formun yanındaki fotoğraf. Yükseklik formla aynı olur (h-100). */
+.yan-foto {
+  height: 100%;
+  min-height: 20rem;
+  border-radius: 6px;
+  background: url("../img/kedi.jpg") 30% center / cover no-repeat;
+}

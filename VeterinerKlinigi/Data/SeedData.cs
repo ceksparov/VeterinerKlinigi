@@ -63,8 +63,8 @@ public static class SeedData
         Hizmet HizmetBul(string ad) => hizmetler.First(h => h.Ad == ad);
 
         // --- Hekimler ve hesapları ---
-        var hekim1Hesap = await KullaniciOlusturAsync(userManager, "ayse.yilmaz@patiler.com", RolVeteriner);
-        var hekim2Hesap = await KullaniciOlusturAsync(userManager, "mehmet.kaya@patiler.com", RolVeteriner);
+        var hekim1Hesap = await KullaniciOlusturAsync(userManager, "ayse.yilmaz@whiskers.com", RolVeteriner);
+        var hekim2Hesap = await KullaniciOlusturAsync(userManager, "mehmet.kaya@whiskers.com", RolVeteriner);
 
         var hekim1 = new Veteriner
         {

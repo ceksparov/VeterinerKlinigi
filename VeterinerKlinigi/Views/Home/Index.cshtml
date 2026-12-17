@@ -4,13 +4,15 @@
     var klinik = ViewData["Klinik"] as KlinikBilgisi;
 }
 
-<div class="sayfa-basligi">
-    <div>
+@* Kapak: arka planda kedi fotoğrafı (wwwroot/img/kedi.jpg), yazılar fotoğrafın koyu olan sağ tarafında.
+   Fotoğraf CSS'teki .kapak sınıfında tanımlı; burada sadece içerik var. *@
+<section class="kapak">
+    <div class="kapak-yazi">
         <h1>@klinik?.Ad</h1>
         <p>Randevu ve hasta takip sistemi</p>
+        <a class="btn btn-light" asp-controller="Randevu" asp-action="Ekle">Randevu Al</a>
     </div>
-    <a class="btn btn-primary" asp-controller="Randevu" asp-action="Ekle">Randevu Al</a>
-</div>
+</section>
 
 <div class="row g-4">
     <div class="col-lg-8">

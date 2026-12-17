@@ -8,27 +8,36 @@
     </div>
 </div>
 
-<div class="kutu form-kutu">
-    <form asp-action="Kayit" method="post">
-        <div asp-validation-summary="ModelOnly" class="validation-summary-errors mb-3"></div>
+@* Solda form, sağda kedi fotoğrafı. Fotoğraf yalnızca geniş ekranda görünür
+   (d-none d-lg-block): telefonda formu aşağı itmesin. *@
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="kutu form-kutu">
+            <form asp-action="Kayit" method="post">
+                <div asp-validation-summary="ModelOnly" class="validation-summary-errors mb-3"></div>
 
-        <div class="mb-3">
-            <label asp-for="Email" class="form-label"></label>
-            <input asp-for="Email" class="form-control" autocomplete="username" />
-            <span asp-validation-for="Email" class="field-validation-error"></span>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="username" />
+                    <span asp-validation-for="Email" class="field-validation-error"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Sifre" class="form-label"></label>
+                    <input asp-for="Sifre" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="Sifre" class="field-validation-error"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="SifreTekrar" class="form-label"></label>
+                    <input asp-for="SifreTekrar" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="SifreTekrar" class="field-validation-error"></span>
+                </div>
+                <button type="submit" class="btn btn-primary">Üye Ol</button>
+            </form>
         </div>
-        <div class="mb-3">
-            <label asp-for="Sifre" class="form-label"></label>
-            <input asp-for="Sifre" class="form-control" autocomplete="new-password" />
-            <span asp-validation-for="Sifre" class="field-validation-error"></span>
-        </div>
-        <div class="mb-3">
-            <label asp-for="SifreTekrar" class="form-label"></label>
-            <input asp-for="SifreTekrar" class="form-control" autocomplete="new-password" />
-            <span asp-validation-for="SifreTekrar" class="field-validation-error"></span>
-        </div>
-        <button type="submit" class="btn btn-primary">Üye Ol</button>
-    </form>
+    </div>
+    <div class="col-lg-6 d-none d-lg-block">
+        <div class="yan-foto" role="img" aria-label="Uzanmış sarı bir kedi"></div>
+    </div>
 </div>
 
 @section Scripts { <partial name="_ValidationScriptsPartial" /> }

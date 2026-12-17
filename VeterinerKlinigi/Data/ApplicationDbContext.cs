@@ -64,7 +64,7 @@ public class ApplicationDbContext : IdentityDbContext
         modelBuilder.Entity<KlinikBilgisi>().HasData(new KlinikBilgisi
         {
             Id = 1,
-            Ad = "Patiler Veteriner Kliniği",
+            Ad = "Whiskers Veteriner",
             Adres = "Kemalpaşa Mah. Üniversite Cad. No: 12, Serdivan / Sakarya",
             Telefon = "0264 000 00 00",
             AcilisSaati = new TimeOnly(9, 0),

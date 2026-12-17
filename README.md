@@ -1,7 +1,8 @@
-# Veteriner Kliniği Randevu ve Hasta Takip Sistemi
+# Whiskers Veteriner — Randevu ve Hasta Takip Sistemi
 
 **Öğrenci No:** B211210048
 **Ad Soyad:** Berkay Can
+**Ders:** Web Programlama · 2026-2027 Güz Dönemi
 **Ders Grubu:** 1A
 **GitHub:** https://github.com/ceksparov/VeterinerKlinigi
 
@@ -50,8 +51,8 @@ Tarayıcıda **http://localhost:5067** açılır. Uygulama ilk açılışta veri
 | Rol | E-posta | Şifre |
 |---|---|---|
 | Admin | b211210048@sakarya.edu.tr | sau |
-| Veteriner | ayse.yilmaz@patiler.com | sau |
-| Veteriner | mehmet.kaya@patiler.com | sau |
+| Veteriner | ayse.yilmaz@whiskers.com | sau |
+| Veteriner | mehmet.kaya@whiskers.com | sau |
 | Üye (hayvan sahibi) | uye@ornek.com | sau |
 
 Örnek üyenin iki hayvanı (Pamuk, Karabaş), aşı kayıtları, bir tamamlanmış ve bir onay bekleyen randevusu vardır.

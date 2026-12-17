@@ -390,7 +390,7 @@ namespace VeterinerKlinigi.Data.Migrations
                         {
                             Id = 1,
                             AcilisSaati = new TimeOnly(9, 0, 0),
-                            Ad = "Patiler Veteriner Kliniği",
+                            Ad = "Whiskers Veteriner",
                             Adres = "Kemalpaşa Mah. Üniversite Cad. No: 12, Serdivan / Sakarya",
                             KapanisSaati = new TimeOnly(18, 0, 0),
                             Telefon = "0264 000 00 00"
