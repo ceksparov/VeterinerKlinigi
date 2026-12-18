@@ -51,8 +51,8 @@ Tarayıcıda **http://localhost:5067** açılır. Uygulama ilk açılışta veri
 | Rol | E-posta | Şifre |
 |---|---|---|
 | Admin | b211210048@sakarya.edu.tr | sau |
-| Veteriner | ayse.yilmaz@whiskers.com | sau |
-| Veteriner | mehmet.kaya@whiskers.com | sau |
+| Veteriner | elif.korkmaz@whiskers.com | sau |
+| Veteriner | burak.aydin@whiskers.com | sau |
 | Üye (hayvan sahibi) | uye@ornek.com | sau |
 
 Örnek üyenin iki hayvanı (Pamuk, Karabaş), aşı kayıtları, bir tamamlanmış ve bir onay bekleyen randevusu vardır.
@@ -271,9 +271,9 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Location: http://localhost:5067/api/randevular/3
 
-{ "id": 3, "evcilHayvan": "Karabaş", "hizmet": "Kısırlaştırma", "veteriner": "Dr. Mehmet Kaya",
+{ "id": 3, "evcilHayvan": "Karabaş", "hizmet": "Kısırlaştırma", "veteriner": "Dr. Burak Aydın",
   "baslangic": "2026-12-22T10:00:00", "bitis": "2026-12-22T11:30:00", "sureDakika": 90,
-  "ucret": 4000.0, "durum": "Bekliyor" }
+  "ucret": 6000.0, "durum": "Bekliyor" }
 ```
 
 Aynı hekime 11:00'e yeni bir randevu istendiğinde, kısırlaştırma 90 dakika sürdüğü için çakışır:
@@ -281,7 +281,7 @@ Aynı hekime 11:00'e yeni bir randevu istendiğinde, kısırlaştırma 90 dakika
 ```http
 HTTP/1.1 400 Bad Request
 
-{ "hata": "Dr. Mehmet Kaya 10:00 - 11:30 arasında başka bir randevuda. Lütfen başka bir saat seçin." }
+{ "hata": "Dr. Burak Aydın 10:00 - 11:30 arasında başka bir randevuda. Lütfen başka bir saat seçin." }
 ```
 
 ## 9. MCP Sunucusu

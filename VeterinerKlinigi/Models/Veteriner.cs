@@ -45,6 +45,6 @@ public class Veteriner
     public List<Musaitlik> Musaitlikler { get; set; } = [];
     public List<Randevu> Randevular { get; set; } = [];
 
-    // Sayfalarda "Dr. Ayşe Yılmaz" diye göstermek için. Veritabanında sütunu yoktur.
+    // Sayfalarda "Dr. Elif Korkmaz" diye göstermek için. Veritabanında sütunu yoktur.
     public string TamAd => $"Dr. {Ad} {Soyad}";
 }

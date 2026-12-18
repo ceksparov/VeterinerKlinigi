@@ -63,29 +63,29 @@ public static class SeedData
         Hizmet HizmetBul(string ad) => hizmetler.First(h => h.Ad == ad);
 
         // --- Hekimler ve hesapları ---
-        var hekim1Hesap = await KullaniciOlusturAsync(userManager, "ayse.yilmaz@whiskers.com", RolVeteriner);
-        var hekim2Hesap = await KullaniciOlusturAsync(userManager, "mehmet.kaya@whiskers.com", RolVeteriner);
+        var hekim1Hesap = await KullaniciOlusturAsync(userManager, "elif.korkmaz@whiskers.com", RolVeteriner);
+        var hekim2Hesap = await KullaniciOlusturAsync(userManager, "burak.aydin@whiskers.com", RolVeteriner);
 
         var hekim1 = new Veteriner
         {
-            Ad = "Ayşe", Soyad = "Yılmaz", UzmanlikAlani = "Küçük Hayvan Hekimliği",
+            Ad = "Elif", Soyad = "Korkmaz", UzmanlikAlani = "Küçük Hayvan Hekimliği",
             Telefon = "0532 000 00 01", Email = hekim1Hesap.Email, KullaniciId = hekim1Hesap.Id,
             Hizmetler = [HizmetBul("Genel Muayene"), HizmetBul("Aşı Uygulaması"), HizmetBul("Diş Temizliği")]
         };
         var hekim2 = new Veteriner
         {
-            Ad = "Mehmet", Soyad = "Kaya", UzmanlikAlani = "Cerrahi",
+            Ad = "Burak", Soyad = "Aydın", UzmanlikAlani = "Cerrahi",
             Telefon = "0532 000 00 02", Email = hekim2Hesap.Email, KullaniciId = hekim2Hesap.Id,
             Hizmetler = [HizmetBul("Genel Muayene"), HizmetBul("Kısırlaştırma"), HizmetBul("Tıraş ve Bakım")]
         };
 
-        // Ayşe Hanım hafta içi 09:00-12:00 ve 13:00-17:00 (öğle arası var).
+        // Elif Hanım hafta içi 09:00-12:00 ve 13:00-17:00 (öğle arası var).
         foreach (var gun in new[] { DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday, DayOfWeek.Friday })
         {
             hekim1.Musaitlikler.Add(new Musaitlik { Gun = gun, BaslangicSaati = new(9, 0), BitisSaati = new(12, 0) });
             hekim1.Musaitlikler.Add(new Musaitlik { Gun = gun, BaslangicSaati = new(13, 0), BitisSaati = new(17, 0) });
         }
-        // Mehmet Bey salı, perşembe ve cumartesi 10:00-16:00.
+        // Burak Bey salı, perşembe ve cumartesi 10:00-16:00.
         foreach (var gun in new[] { DayOfWeek.Tuesday, DayOfWeek.Thursday, DayOfWeek.Saturday })
             hekim2.Musaitlikler.Add(new Musaitlik { Gun = gun, BaslangicSaati = new(10, 0), BitisSaati = new(16, 0) });
 

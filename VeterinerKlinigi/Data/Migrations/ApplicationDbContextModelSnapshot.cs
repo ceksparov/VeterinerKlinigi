@@ -320,7 +320,7 @@ namespace VeterinerKlinigi.Data.Migrations
                             Aciklama = "Genel sağlık kontrolü ve fiziki muayene.",
                             Ad = "Genel Muayene",
                             SureDakika = 30,
-                            Ucret = 600m
+                            Ucret = 900m
                         },
                         new
                         {
@@ -328,7 +328,7 @@ namespace VeterinerKlinigi.Data.Migrations
                             Aciklama = "Karma, kuduz, iç-dış parazit vb. aşılar.",
                             Ad = "Aşı Uygulaması",
                             SureDakika = 15,
-                            Ucret = 450m
+                            Ucret = 700m
                         },
                         new
                         {
@@ -336,7 +336,7 @@ namespace VeterinerKlinigi.Data.Migrations
                             Aciklama = "Kedi ve köpekler için kısırlaştırma operasyonu.",
                             Ad = "Kısırlaştırma",
                             SureDakika = 90,
-                            Ucret = 4000m
+                            Ucret = 6000m
                         },
                         new
                         {
@@ -344,7 +344,7 @@ namespace VeterinerKlinigi.Data.Migrations
                             Aciklama = "Diş taşı temizliği ve ağız kontrolü.",
                             Ad = "Diş Temizliği",
                             SureDakika = 60,
-                            Ucret = 1800m
+                            Ucret = 2700m
                         },
                         new
                         {
@@ -352,7 +352,7 @@ namespace VeterinerKlinigi.Data.Migrations
                             Aciklama = "Tüy kesimi, tırnak kesimi ve banyo.",
                             Ad = "Tıraş ve Bakım",
                             SureDakika = 45,
-                            Ucret = 750m
+                            Ucret = 1250m
                         });
                 });
 

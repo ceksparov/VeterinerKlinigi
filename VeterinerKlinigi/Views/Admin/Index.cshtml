@@ -56,8 +56,9 @@
     }
 </div>
 
+@* Yalnızca onaylanan ve tamamlanan randevular sayılır (RaporServisi).
+   Aynı rapor REST API'de: GET /api/raporlar/hizmetler *@
 <h2>Hizmetlere göre randevu ve ciro</h2>
-<p class="soluk">Onaylanan ve tamamlanan randevular sayılır. Aynı veri <code>/api/raporlar/hizmetler</code> adresinden JSON olarak da alınabilir.</p>
 <div class="kutu kutu-tablo">
     @if (Model.HizmetRaporu.Count == 0)
     {

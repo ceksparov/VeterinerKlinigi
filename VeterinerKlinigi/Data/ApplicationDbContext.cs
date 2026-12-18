@@ -72,10 +72,10 @@ public class ApplicationDbContext : IdentityDbContext
         });
 
         modelBuilder.Entity<Hizmet>().HasData(
-            new Hizmet { Id = 1, Ad = "Genel Muayene", SureDakika = 30, Ucret = 600, Aciklama = "Genel sağlık kontrolü ve fiziki muayene." },
-            new Hizmet { Id = 2, Ad = "Aşı Uygulaması", SureDakika = 15, Ucret = 450, Aciklama = "Karma, kuduz, iç-dış parazit vb. aşılar." },
-            new Hizmet { Id = 3, Ad = "Kısırlaştırma", SureDakika = 90, Ucret = 4000, Aciklama = "Kedi ve köpekler için kısırlaştırma operasyonu." },
-            new Hizmet { Id = 4, Ad = "Diş Temizliği", SureDakika = 60, Ucret = 1800, Aciklama = "Diş taşı temizliği ve ağız kontrolü." },
-            new Hizmet { Id = 5, Ad = "Tıraş ve Bakım", SureDakika = 45, Ucret = 750, Aciklama = "Tüy kesimi, tırnak kesimi ve banyo." });
+            new Hizmet { Id = 1, Ad = "Genel Muayene", SureDakika = 30, Ucret = 900, Aciklama = "Genel sağlık kontrolü ve fiziki muayene." },
+            new Hizmet { Id = 2, Ad = "Aşı Uygulaması", SureDakika = 15, Ucret = 700, Aciklama = "Karma, kuduz, iç-dış parazit vb. aşılar." },
+            new Hizmet { Id = 3, Ad = "Kısırlaştırma", SureDakika = 90, Ucret = 6000, Aciklama = "Kedi ve köpekler için kısırlaştırma operasyonu." },
+            new Hizmet { Id = 4, Ad = "Diş Temizliği", SureDakika = 60, Ucret = 2700, Aciklama = "Diş taşı temizliği ve ağız kontrolü." },
+            new Hizmet { Id = 5, Ad = "Tıraş ve Bakım", SureDakika = 45, Ucret = 1250, Aciklama = "Tüy kesimi, tırnak kesimi ve banyo." });
     }
 }
