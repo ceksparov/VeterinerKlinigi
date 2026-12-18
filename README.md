@@ -1,9 +1,9 @@
 # Whiskers Veteriner — Randevu ve Hasta Takip Sistemi
 
-**Öğrenci No:** B211210048
-**Ad Soyad:** Berkay Can
-**Ders:** Web Programlama · 2026-2027 Güz Dönemi
-**Ders Grubu:** 1A
+**Öğrenci No:** B211210048\
+**Ad Soyad:** Berkay Can\
+**Ders:** Web Programlama · 2026-2027 Güz Dönemi\
+**Ders Grubu:** 1A\
 **GitHub:** https://github.com/ceksparov/VeterinerKlinigi
 
 ---
@@ -23,7 +23,7 @@ ASP.NET Core MVC (.NET 10) ile geliştirilmiş, tek bir veteriner kliniği için
   **muayene notu** girince randevu **Tamamlandı** olur.
 - Admin panelinde özet sayılar, onay bekleyen randevular ve hizmetlere göre randevu sayısı / ciro raporu vardır.
 - **REST API** üzerinden hekimler, uygun saatler, aşı takvimi, randevular ve ciro raporu JSON olarak alınabilir.
-- **MCP sunucusu** sayesinde bir yapay zekâ asistanı (Claude Desktop, MCP Inspector) kullanıcı adına
+- **MCP sunucusu** sayesinde bir yapay zekâ asistanı (MCP istemcisi) kullanıcı adına
   "Pamuk'un bir sonraki aşısı ne zaman?" gibi soruları doğrudan bu uygulamadan cevaplayabilir ve randevu oluşturabilir.
 
 ## 2. Kullanılan Teknolojiler
@@ -320,9 +320,9 @@ Inspector'da **Transport Type:** Streamable HTTP, **URL:** `http://localhost:506
 
 ![MCP Inspector: randevu_olustur](docs/ekran/11-mcp-randevu-olustur.png)
 
-### Claude Desktop ile kullanım
+### Masaüstü yapay zekâ asistanıyla kullanım
 
-Claude Desktop'ın `claude_desktop_config.json` dosyasına `mcp-remote` köprüsüyle eklenebilir:
+MCP destekleyen bir masaüstü asistanının ayar dosyasındaki `mcpServers` bölümüne `mcp-remote` köprüsüyle eklenebilir:
 
 ```json
 {

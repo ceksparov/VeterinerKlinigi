@@ -10,7 +10,7 @@ using VeterinerKlinigi.Data;
 
 namespace VeterinerKlinigi.Mcp;
 
-// MCP istemcileri (Claude Desktop, MCP Inspector) tarayıcı çerezi taşımaz.
+// MCP istemcileri (ör. MCP Inspector) tarayıcı çerezi taşımaz.
 // Bu yüzden her istekte şu başlığı gönderirler:
 //     Authorization: Bearer <kullanıcının MCP anahtarı>
 // Bu sınıf o başlığı okur, anahtarın özetini veritabanında arar ve bulursa

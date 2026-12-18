@@ -65,8 +65,8 @@ public class ApplicationDbContext : IdentityDbContext
         {
             Id = 1,
             Ad = "Whiskers Veteriner",
-            Adres = "Kemalpaşa Mah. Üniversite Cad. No: 12, Serdivan / Sakarya",
-            Telefon = "0264 000 00 00",
+            Adres = "Serdivan / Sakarya",
+            Telefon = "0264 274 18 36",
             AcilisSaati = new TimeOnly(9, 0),
             KapanisSaati = new TimeOnly(18, 0)
         });

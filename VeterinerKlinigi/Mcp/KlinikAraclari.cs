@@ -11,7 +11,7 @@ using VeterinerKlinigi.Services;
 namespace VeterinerKlinigi.Mcp;
 
 // MCP (Model Context Protocol) araçları.
-// Yapay zekâ asistanı (Claude Desktop, MCP Inspector) bu metotları "araç" olarak görür ve çağırabilir.
+// Yapay zekâ asistanı (ör. MCP Inspector) bu metotları "araç" olarak görür ve çağırabilir.
 // Örnek: kullanıcı "Pamuk'un bir sonraki aşısı ne zaman?" diye sorar, asistan asi_takvimi("Pamuk") çağırır.
 //
 // - [McpServerTool] metodu araç yapar. Name: aracın adı, ReadOnly: veri değiştirmez.

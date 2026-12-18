@@ -8,7 +8,7 @@
 <div class="sayfa-basligi">
     <div>
         <h1>MCP Anahtarı</h1>
-        <p>Claude Desktop gibi bir yapay zekâ asistanının sizin adınıza bu uygulamaya bağlanması için.</p>
+        <p>Bir yapay zekâ asistanının sizin adınıza bu uygulamaya bağlanması için.</p>
     </div>
 </div>
 
@@ -38,8 +38,21 @@
         <dt>Başlık</dt>
         <dd><code>Authorization: Bearer @(yeniAnahtar ?? "<anahtarınız>")</code></dd>
     </dl>
-    <p class="soluk mt-3 mb-0">
-        Araçlar: <code>hizmetleri_listele</code>, <code>uygun_saatler</code>, <code>asi_takvimi</code>,
-        <code>randevu_olustur</code>, <code>randevularim</code>. Asistan yalnızca sizin verilerinizi görebilir.
-    </p>
+    @* Asistan bu işlemleri "araç" olarak görür ve kullanıcının sorusuna göre birini kendisi seçip çağırır.
+       Araçların kodu: Mcp/KlinikAraclari.cs *@
+    <h2>Asistanın yapabilecekleri</h2>
+    <p class="soluk">Asistana normal bir cümleyle soru sorarsınız; asistan aşağıdaki işlemlerden uygun olanı kendisi seçer.</p>
+    <dl class="bilgi">
+        <dt><code>hizmetleri_listele</code></dt>
+        <dd>Klinikteki hizmetleri süre ve ücretleriyle söyler.</dd>
+        <dt><code>uygun_saatler</code></dt>
+        <dd>Seçilen gün ve hizmet için boş hekimleri ve saatleri bulur.</dd>
+        <dt><code>asi_takvimi</code></dt>
+        <dd>Hayvanınızın geçmiş ve yaklaşan aşılarını söyler. Örnek: "Pamuk'un bir sonraki aşısı ne zaman?"</dd>
+        <dt><code>randevu_olustur</code></dt>
+        <dd>Sizin adınıza randevu alır ("Bekliyor" olarak). Saat doluysa nedenini söyler.</dd>
+        <dt><code>randevularim</code></dt>
+        <dd>Yaklaşan randevularınızı listeler.</dd>
+    </dl>
+    <p class="soluk mt-3 mb-0">Asistan yalnızca sizin verilerinizi görebilir; başka üyelerin hayvanlarına ve randevularına erişemez.</p>
 </div>

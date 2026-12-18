@@ -69,13 +69,13 @@ public static class SeedData
         var hekim1 = new Veteriner
         {
             Ad = "Elif", Soyad = "Korkmaz", UzmanlikAlani = "Küçük Hayvan Hekimliği",
-            Telefon = "0532 000 00 01", Email = hekim1Hesap.Email, KullaniciId = hekim1Hesap.Id,
+            Telefon = "0532 418 27 63", Email = hekim1Hesap.Email, KullaniciId = hekim1Hesap.Id,
             Hizmetler = [HizmetBul("Genel Muayene"), HizmetBul("Aşı Uygulaması"), HizmetBul("Diş Temizliği")]
         };
         var hekim2 = new Veteriner
         {
             Ad = "Burak", Soyad = "Aydın", UzmanlikAlani = "Cerrahi",
-            Telefon = "0532 000 00 02", Email = hekim2Hesap.Email, KullaniciId = hekim2Hesap.Id,
+            Telefon = "0541 736 52 09", Email = hekim2Hesap.Email, KullaniciId = hekim2Hesap.Id,
             Hizmetler = [HizmetBul("Genel Muayene"), HizmetBul("Kısırlaştırma"), HizmetBul("Tıraş ve Bakım")]
         };
 

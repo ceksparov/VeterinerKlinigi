@@ -391,9 +391,9 @@ namespace VeterinerKlinigi.Data.Migrations
                             Id = 1,
                             AcilisSaati = new TimeOnly(9, 0, 0),
                             Ad = "Whiskers Veteriner",
-                            Adres = "Kemalpaşa Mah. Üniversite Cad. No: 12, Serdivan / Sakarya",
+                            Adres = "Serdivan / Sakarya",
                             KapanisSaati = new TimeOnly(18, 0, 0),
-                            Telefon = "0264 000 00 00"
+                            Telefon = "0264 274 18 36"
                         });
                 });
 

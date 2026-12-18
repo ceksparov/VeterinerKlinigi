@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace VeterinerKlinigi.Models;
 
-// Kullanıcının MCP istemcisine (Claude Desktop, MCP Inspector) verdiği kişisel anahtar.
+// Kullanıcının MCP istemcisine (ör. MCP Inspector) verdiği kişisel anahtar.
 // Tarayıcıdaki çerez (cookie) MCP istemcilerinde olmadığı için kimlik bu anahtarla doğrulanır.
 // Anahtarın kendisi değil, SHA-256 özeti saklanır: veritabanı ele geçse bile anahtar okunamaz.
 public class McpAnahtari
